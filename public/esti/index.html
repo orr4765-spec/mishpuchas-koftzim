@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#ff5c8a">
+<title>לדודה אסתי באהבה 💖</title>
+<meta name="claude:search" content="A pink Hebrew love page for an aunt. Tap a big beating heart and small hug, kiss, flower and star buttons to send floating hearts and sweet messages; a love meter fills up and ends in a heart rain celebration.">
+<meta property="og:title" content="לדודה אסתי באהבה 💖">
+<meta property="og:description" content="לחצי על הלבבות 💕">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: "Rubik", "Assistant", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(160deg, #ffe3ec 0%, #ffd1e0 45%, #fbc2eb 100%);
+    color: #7a1c3d;
+    display: flex; flex-direction: column; align-items: center;
+    padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+    user-select: none; -webkit-user-select: none;
+  }
+  h1 { margin: 6px 0 2px; font-size: clamp(28px, 8vw, 40px); text-align: center; }
+  .sub { margin: 0 0 10px; font-size: 17px; opacity: .8; text-align: center; }
+
+  .meter { width: min(420px, 100%); background: #fff8; border-radius: 99px; height: 22px; overflow: hidden; position: relative; box-shadow: inset 0 1px 4px #0001; }
+  .meter > div { height: 100%; width: 0%; background: linear-gradient(90deg, #ff8fb1, #ff3d77); border-radius: 99px; transition: width .35s cubic-bezier(.3,1.5,.5,1); }
+  .meter span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #7a1c3d; }
+
+  .stage { flex: 1; display: grid; place-items: center; width: 100%; min-height: 0; }
+  .big {
+    width: min(62vw, 270px); aspect-ratio: 1; border: 0; background: none; padding: 0; cursor: pointer;
+    filter: drop-shadow(0 10px 18px #ff3d7760);
+    animation: beat 1.3s ease-in-out infinite; touch-action: manipulation;
+  }
+  .big svg { width: 100%; height: 100%; display: block; }
+  .big:active { transform: scale(.9); animation: none; }
+  @keyframes beat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.08)} 30%{transform:scale(.98)} 45%{transform:scale(1.05)} }
+
+  .msg {
+    min-height: 58px; width: min(420px, 100%); text-align: center; font-size: clamp(19px, 5.4vw, 24px); font-weight: 700;
+    background: #ffffffb8; border-radius: 18px; padding: 12px 14px; box-shadow: 0 4px 14px #ff3d7722;
+    display: grid; place-items: center; transition: transform .25s;
+  }
+  .msg.pop { transform: scale(1.06); }
+
+  .row { display: flex; gap: 12px; justify-content: center; margin: 14px 0 6px; flex-wrap: wrap; }
+  .mini {
+    width: 62px; height: 62px; border-radius: 50%; border: 0; font-size: 32px; cursor: pointer;
+    background: #fff; box-shadow: 0 4px 12px #0000001a; touch-action: manipulation;
+    transition: transform .12s;
+  }
+  .mini:active { transform: scale(.85); }
+  .count { font-size: 15px; opacity: .75; margin-top: 4px; text-align: center; }
+
+  .float { position: fixed; pointer-events: none; font-size: 30px; animation: up 1.6s ease-out forwards; z-index: 5; }
+  @keyframes up { from { opacity: 1; transform: translate(-50%,-50%) scale(.6); } to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% - 260px)) scale(1.4) rotate(var(--r)); } }
+
+  .rain { position: fixed; top: -40px; pointer-events: none; animation: fall linear forwards; z-index: 4; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+  .finale {
+    position: fixed; inset: 0; display: none; place-items: center; z-index: 10;
+    background: #ff3d77dd; color: #fff; text-align: center; padding: 24px;
+  }
+  .finale.show { display: grid; animation: fade .4s; }
+  .finale h2 { font-size: clamp(30px, 9vw, 46px); margin: 0 0 10px; }
+  .finale p { font-size: 20px; margin: 0 0 22px; line-height: 1.5; }
+  .finale button { font: inherit; font-size: 19px; font-weight: 700; border: 0; border-radius: 99px; padding: 12px 26px; background: #fff; color: #ff3d77; }
+  @keyframes fade { from { opacity: 0 } }
+</style>
+</head>
+<body>
+  <h1>דודה אסתי 💖</h1>
+  <p class="sub">את הכי אהובה שיש! לחצי על הלבבות</p>
+
+  <div class="meter" aria-label="מד אהבה"><div id="bar"></div><span id="barTxt">מד אהבה: 0%</span></div>
+
+  <div class="stage">
+    <button class="big" id="big" aria-label="לב גדול">
+      <svg viewBox="0 0 100 92"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fb1"/><stop offset="1" stop-color="#ff2d6b"/></linearGradient></defs>
+        <path d="M50 88 C20 66 2 50 2 28 C2 13 14 2 28 2 C38 2 46 8 50 16 C54 8 62 2 72 2 C86 2 98 13 98 28 C98 50 80 66 50 88Z" fill="url(#g)"/>
+        <ellipse cx="28" cy="22" rx="10" ry="6" fill="#fff" opacity=".35" transform="rotate(-30 28 22)"/>
+        <text x="50" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="system-ui, Arial">לחצי עליי</text>
+      </svg>
+    </button>
+  </div>
+
+  <div class="msg" id="msg">כל לחיצה = עוד חיבוק 🤗</div>
+
+  <div class="row">
+    <button class="mini" data-kind="hug" aria-label="חיבוק">🤗</button>
+    <button class="mini" data-kind="kiss" aria-label="נשיקה">😘</button>
+    <button class="mini" data-kind="flower" aria-label="פרח">🌷</button>
+    <button class="mini" data-kind="star" aria-label="כוכב">⭐</button>
+  </div>
+  <div class="count" id="count">שלחת 0 לבבות</div>
+
+  <div class="finale" id="finale">
+    <div>
+      <h2>מד האהבה התפוצץ! 💥💖</h2>
+      <p>דודה אסתי,<br>אין עלייך בעולם.<br>אוהבים אותך עד השמיים ובחזרה!</p>
+      <button id="again">עוד אהבה 💕</button>
+    </div>
+  </div>
+
+<script>
+  const hearts = ['💖','💗','💓','💞','💕','❤️','🩷','💘'];
+  const lines = [
+    'את הדודה הכי טובה בעולם 🌍',
+    'אוהבים אותך המון המון! 💞',
+    'החיוך שלך מאיר את כל הבית ☀️',
+    'תודה שאת תמיד שם בשבילנו 🙏',
+    'את פשוט מתוקה 🍭',
+    'יש לך לב ענק 💗',
+    'הכי כיף להיות איתך 🥰',
+    'מגיע לך את כל האהבה שבעולם 💐',
+    'את אוצר אמיתי 💎',
+    'שולחים לך חיבוק ענקי 🤗',
+    'את מיוחדת במינה ✨',
+    'דודה אסתי = אהבה טהורה 💘',
+  ];
+  const extras = {
+    hug:    { e: ['🤗','💞'],  t: 'חיבוק חם במיוחד בשבילך! 🤗' },
+    kiss:   { e: ['😘','💋'],  t: 'נשיקה ענקית על הלחי! 😘' },
+    flower: { e: ['🌷','🌸','🌹'], t: 'זר פרחים לדודה הכי יפה 💐' },
+    star:   { e: ['⭐','✨','🌟'], t: 'את כוכבת אמיתית! 🌟' },
+  };
+  const GOAL = 100;
+  const $ = id => document.getElementById(id);
+  let total = +localStorage.getItem('esti-love-total') || 0;
+  let meter = 0, lastLine = -1;
+
+  function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+  function buzz(ms){ if (navigator.vibrate) navigator.vibrate(ms); }
+
+  function floatAt(x, y, list, n){
+    for (let i = 0; i < n; i++){
+      const s = document.createElement('div');
+      s.className = 'float';
+      s.textContent = pick(list);
+      s.style.left = x + 'px'; s.style.top = y + 'px';
+      s.style.setProperty('--dx', (Math.random()*200-100) + 'px');
+      s.style.setProperty('--r', (Math.random()*80-40) + 'deg');
+      s.style.fontSize = (22 + Math.random()*22) + 'px';
+      s.style.animationDelay = (i*60) + 'ms';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1800 + i*60);
+    }
+  }
+
+  function rain(n){
+    for (let i = 0; i < n; i++){
+      const s = document.createElement('div');
+      s.className = 'rain';
+      s.textContent = pick(hearts);
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.fontSize = (18 + Math.random()*28) + 'px';
+      s.style.animationDuration = (2.5 + Math.random()*2.5) + 's';
+      s.style.animationDelay = (Math.random()*1.5) + 's';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 6500);
+    }
+  }
+
+  function say(text){
+    const m = $('msg');
+    m.textContent = text;
+    m.classList.add('pop');
+    setTimeout(() => m.classList.remove('pop'), 220);
+  }
+
+  function update(){
+    const pct = Math.min(100, Math.round(meter / GOAL * 100));
+    $('bar').style.width = pct + '%';
+    $('barTxt').textContent = 'מד אהבה: ' + pct + '%';
+    $('count').textContent = 'שלחת ' + total.toLocaleString('he-IL') + ' לבבות 💌';
+    localStorage.setItem('esti-love-total', total);
+  }
+
+  function addLove(amount){
+    total += amount; meter += amount;
+    if (meter >= GOAL){ meter = GOAL; update(); buzz([80,60,80,60,200]); rain(60); $('finale').classList.add('show'); return; }
+    update();
+  }
+
+  function tapPoint(ev, el){
+    if (ev.clientX || ev.clientY) return [ev.clientX, ev.clientY];
+    const r = el.getBoundingClientRect(); return [r.left + r.width/2, r.top + r.height/2];
+  }
+
+  $('big').addEventListener('click', ev => {
+    const [x, y] = tapPoint(ev, ev.currentTarget);
+    floatAt(x, y, hearts, 6);
+    buzz(25);
+    let i; do { i = Math.floor(Math.random()*lines.length); } while (i === lastLine && lines.length > 1);
+    lastLine = i; say(lines[i]);
+    addLove(3);
+  });
+
+  document.querySelectorAll('.mini').forEach(b => b.addEventListener('click', ev => {
+    const k = extras[b.dataset.kind];
+    const [x, y] = tapPoint(ev, b);
+    floatAt(x, y, k.e, 5);
+    buzz(15); say(k.t); addLove(2);
+  }));
+
+  $('again').addEventListener('click', () => {
+    $('finale').classList.remove('show');
+    meter = 0; update(); say('ממשיכים לאהוב! 💞');
+  });
+
+  update();
+  setTimeout(() => rain(14), 300);
+</script>
+</body>
+</html>
